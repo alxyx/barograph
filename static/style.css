@@ -1,0 +1,227 @@
+:root {
+  --paper: #F1EEE1;
+  --paper-grid: #DFDABE;
+  --ink: #2A2823;
+  --ink-soft: #726C58;
+  --rule: #C7C1A3;
+  --card: #F8F6EC;
+  --card-border: #DCD6BC;
+
+  /* mood scale: stormy -> bright */
+  --mood-1: #4B6178;
+  --mood-2: #7C8879;
+  --mood-3: #9C9159;
+  --mood-4: #C79A44;
+  --mood-5: #C2732A;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body {
+  background-image:
+    linear-gradient(var(--paper-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+  background-attachment: fixed;
+}
+
+a { color: var(--ink); }
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.01em;
+}
+.wordmark-mark { color: var(--mood-4); }
+
+.topnav { display: flex; gap: 18px; font-family: var(--font-mono); font-size: 13px; }
+.topnav a { text-decoration: none; color: var(--ink-soft); border-bottom: 1px solid transparent; }
+.topnav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+.flash {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-left: 3px solid var(--mood-4);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.flash p { margin: 0; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0 0 8px; }
+h1 { font-size: 30px; }
+h2 { font-size: 20px; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* --- today panel --- */
+.today-panel { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+.today-date { font-family: var(--font-mono); color: var(--ink-soft); font-size: 14px; }
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 9px 16px;
+  border-radius: 2px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: #000; }
+.btn-quiet {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+}
+.btn-quiet:hover { color: var(--ink); border-color: var(--ink); }
+
+/* --- week strip on dashboard --- */
+.week-strip { display: flex; gap: 10px; flex-wrap: wrap; }
+.day-cell {
+  flex: 1 1 70px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  border-radius: 3px;
+  padding: 10px 8px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+}
+.day-cell .dow { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); }
+.day-cell .num { font-family: var(--font-display); font-size: 18px; margin: 4px 0; }
+.day-cell.empty { opacity: 0.45; border-style: dashed; }
+.day-cell.today { border-color: var(--mood-4); border-width: 2px; }
+
+/* --- entry list --- */
+.entry-row {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: flex-start;
+}
+.entry-row:last-child { border-bottom: none; }
+.entry-date { font-family: var(--font-mono); font-size: 13px; color: var(--ink-soft); width: 68px; flex-shrink: 0; padding-top: 2px; }
+.entry-note { flex: 1; }
+.entry-mood-label { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* --- sparkline --- */
+.sparkline-wrap { margin-top: 10px; }
+.sparkline path.trace, .sparkline polyline.trace {
+  fill: none;
+  stroke: var(--mood-4);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sparkline circle.dot { fill: var(--paper); stroke: var(--mood-4); stroke-width: 2; }
+
+/* --- forms --- */
+form.entry-form label { display: block; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin: 18px 0 8px; }
+.mood-picker { display: flex; gap: 8px; flex-wrap: wrap; }
+.mood-option { flex: 1 1 90px; }
+.mood-option input { position: absolute; opacity: 0; }
+.mood-option label {
+  display: block;
+  text-align: center;
+  padding: 12px 6px;
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ink);
+  margin: 0;
+}
+.mood-option input:checked + label {
+  border-color: var(--ink);
+  border-width: 2px;
+  font-weight: 500;
+}
+textarea, input[type=text] {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 10px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+}
+textarea { min-height: 120px; resize: vertical; }
+
+.summary-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.week-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-family: var(--font-mono); font-size: 13px; }
+
+.empty-state { color: var(--ink-soft); font-style: italic; padding: 20px 0; }
+
+.footer { margin-top: 40px; text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); }
+
+@media (max-width: 480px) {
+  .today-panel { flex-direction: column; }
+  .entry-date { width: 56px; }
+}

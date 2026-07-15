@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Barograph — {{ entry_date.strftime('%b') }} {{ entry_date.day }}{% endblock %}
+{% block content %}
+
+<div class="eyebrow">{{ entry_date.strftime('%A') }}</div>
+<h1>{{ entry_date.strftime('%B') }} {{ entry_date.day }}, {{ entry_date.strftime('%Y') }}</h1>
+
+<form class="entry-form card" method="post" action="{{ url_for('entry_form') }}?date={{ entry_date.isoformat() }}">
+  <label>Today's reading</label>
+  <div class="mood-picker">
+    {% for score, label in [(1,'Stormy'),(2,'Cloudy'),(3,'Overcast'),(4,'Clear'),(5,'Bright')] %}
+      <div class="mood-option">
+        <input type="radio" id="mood-{{ score }}" name="mood_score" value="{{ score }}"
+               {% if existing and existing.mood_score == score %}checked{% elif not existing and score == 3 %}checked{% endif %}>
+        <label for="mood-{{ score }}">{{ label }}</label>
+      </div>
+    {% endfor %}
+  </div>
+
+  <label for="note">Notes</label>
+  <textarea id="note" name="note" placeholder="What happened, what stuck with you...">{{ existing.note if existing else '' }}</textarea>
+
+  <div style="margin-top: 20px; display: flex; gap: 10px; align-items: center;">
+    <button class="btn" type="submit">Save reading</button>
+    <a class="btn btn-quiet" href="{{ url_for('index') }}">Cancel</a>
+  </div>
+</form>
+
+{% if existing %}
+<form method="post" action="{{ url_for('delete_entry', date_str=entry_date.isoformat()) }}"
+      onsubmit="return confirm('Delete this entry?');">
+  <button class="btn btn-quiet" type="submit">Delete this entry</button>
+</form>
+{% endif %}
+
+{% endblock %}

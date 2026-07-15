@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Barograph — Weekly reflections{% endblock %}
+{% block content %}
+
+<h1>Weekly reflections</h1>
+
+{% if summaries %}
+  <div class="card">
+    {% for s in summaries %}
+      <div class="entry-row">
+        <div class="entry-date">{{ s.week_start.strftime('%b') }} {{ week_start.day }}</div>
+        <div class="entry-note">
+          <div class="entry-mood-label">avg {{ '%.1f'|format(s.avg_mood) }}/5 · {{ s.entry_count }} entries</div>
+          <a href="{{ url_for('week_detail', week_start_str=s.week_start.isoformat()) }}">
+            {{ s.summary_text[:140] }}{% if s.summary_text|length > 140 %}…{% endif %}
+          </a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty-state">No reflections yet. Log some entries this week, then generate the first one.</p>
+{% endif %}
+
+{% endblock %}

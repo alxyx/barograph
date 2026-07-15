@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Barograph — Today{% endblock %}
+{% block content %}
+
+<div class="card today-panel">
+  <div>
+    <div class="eyebrow">{{ today.strftime('%A') }}</div>
+   <h1>{{ today.strftime('%B') }} {{ today.day }}</h1>
+    {% if today_entry %}
+      <p class="entry-mood-label">Reading: {{ MOOD_LABELS[today_entry.mood_score] }}</p>
+      <p>{{ today_entry.note or "(no note)" }}</p>
+    {% else %}
+      <p class="empty-state">No reading logged yet today.</p>
+    {% endif %}
+  </div>
+  <a class="btn" href="{{ url_for('entry_form') }}?date={{ today.isoformat() }}">
+    {{ "Update today" if today_entry else "Log today" }}
+  </a>
+</div>
+
+<h2>This week</h2>
+<div class="week-strip">
+  {% for day in week_days %}
+    {% set e = week_by_date.get(day.isoformat()) %}
+    <a class="day-cell {{ 'today' if day == today else '' }} {{ 'empty' if not e else '' }}"
+       href="{{ url_for('entry_form') }}?date={{ day.isoformat() }}"
+       style="{% if e %}border-color: var(--mood-{{ e.mood_score }});{% endif %}">
+      <div class="dow">{{ day.strftime('%a')[:2] }}</div>
+      <div class="num">{{ day.day }}</div>
+      <div class="entry-mood-label">{{ MOOD_LABELS[e.mood_score] if e else '—' }}</div>
+    </a>
+  {% endfor %}
+</div>
+
+{% if points %}
+<div class="sparkline-wrap">
+  <svg class="sparkline" viewBox="0 0 280 60" width="100%" height="60" preserveAspectRatio="none">
+    <polyline class="trace" points="{{ points }}" />
+  </svg>
+</div>
+{% endif %}
+
+<div class="card">
+  <a class="btn btn-quiet" href="{{ url_for('week_detail', week_start_str=monday.isoformat()) }}">
+    View full week &amp; write reflection →
+  </a>
+</div>
+
+<h2>Recent reflections</h2>
+{% if recent_summaries %}
+  <div class="card">
+    {% for s in recent_summaries %}
+      <div class="entry-row">
+        <div class="entry-date">{{ s.week_start.strftime('%b') }} {{ week_start.day }}</div>
+        <div class="entry-note">
+          <a href="{{ url_for('week_detail', week_start_str=s.week_start.isoformat()) }}">
+            {{ s.summary_text[:110] }}{% if s.summary_text|length > 110 %}…{% endif %}
+          </a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty-state">No reflections yet — log a few days, then generate your first one.</p>
+{% endif %}
+
+{% endblock %}

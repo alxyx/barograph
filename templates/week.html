@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Barograph — Week of {{ monday.strftime('%b') }} {{ monday.day }}{% endblock %}
+{% block content %}
+
+<div class="week-nav">
+  <a href="{{ url_for('week_detail', week_start_str=prev_week.isoformat()) }}">← prior week</a>
+  <span>{{ monday.strftime('%b') }} {{ monday.day }} – {{ sunday.strftime('%B') }} {{ sunday.day }}, {{ sunday.strftime('%Y') }}</span>
+  {% if not is_current_week %}
+    <a href="{{ url_for('week_detail', week_start_str=next_week.isoformat()) }}">next week →</a>
+  {% else %}
+    <span></span>
+  {% endif %}
+</div>
+
+{% if points %}
+<div class="card">
+  <div class="eyebrow">Trace</div>
+  <svg class="sparkline" viewBox="0 0 640 140" width="100%" height="140" preserveAspectRatio="none">
+    <polyline class="trace" points="{{ points }}" />
+  </svg>
+</div>
+{% endif %}
+
+<h2>Entries</h2>
+{% if entries %}
+  <div class="card">
+    {% for e in entries %}
+      <div class="entry-row">
+        <div class="entry-date">{{ e.entry_date.strftime('%a') }} {{ entry_date.day }}</div>
+        <div class="entry-note">
+          <div class="entry-mood-label">{{ MOOD_LABELS[e.mood_score] }}</div>
+          <div>{{ e.note or "(no note)" }}</div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty-state">Nothing logged this week yet.</p>
+{% endif %}
+
+<h2>Weekly reflection</h2>
+<div class="card">
+  {% if summary %}
+    <p class="summary-text">{{ summary.summary_text }}</p>
+    <p class="entry-mood-label" style="margin-top:14px;">
+      based on {{ summary.entry_count }} {{ 'entry' if summary.entry_count == 1 else 'entries' }},
+      average reading {{ '%.1f'|format(summary.avg_mood) }}/5
+    </p>
+  {% else %}
+    <p class="empty-state">No reflection written for this week yet.</p>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('summarize_week', week_start_str=monday.isoformat()) }}" style="margin-top: 14px;">
+    <button class="btn" type="submit" {{ 'disabled' if not entries else '' }}>
+      {{ "Regenerate reflection" if summary else "Generate reflection" }}
+    </button>
+  </form>
+</div>
+
+{% endblock %}
